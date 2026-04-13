@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JDM Birthday - The Real Monsters</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --cyan: #00f2ff; --pink: #ff007b; --dark: #050505; --gray: #1a1a1a; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; background-color: var(--dark); color: white;
+            font-family: 'Hind Siliguri', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; overflow-x: hidden; text-align: center;
+            padding-bottom: env(safe-area-inset-bottom); /* iOS safe area */
+        }
+        .header { margin-top: 20px; padding: 20px; }
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif; font-size: 2.2rem;
+            color: var(--cyan); text-shadow: 2px 2px var(--pink);
+            text-transform: uppercase; margin: 0;
+        }
+        .tagline { font-size: 0.8rem; letter-spacing: 2px; color: #888; margin-top: 5px; }
+        
+        .car-container { display: flex; flex-direction: column; gap: 20px; padding: 15px; width: 100%; align-items: center; }
+        .car-card {
+            width: 100%; max-width: 380px; background: var(--gray); border-radius: 12px;
+            overflow: hidden; border: 1px solid #333; transition: 0.3s ease;
+        }
+        /* Ép ảnh hiển thị đúng tỷ lệ trên mobile */
+        .image-wrapper { position: relative; width: 100%; padding-top: 56.25%; /* Tỷ lệ 16:9 */ background: #222; overflow: hidden; }
+        .image-wrapper img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        
+        .car-info { padding: 15px 10px; }
+        .car-info h2 { font-family: 'Orbitron', sans-serif; color: var(--cyan); margin: 0 0 5px 0; font-size: 1.6rem; }
+        .car-info p { margin: 0; font-size: 0.9rem; color: #ddd; }
+        
+        .rev-btn-container { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(0,0,0,0.8); padding: 10px; display: flex; justify-content: center; z-index: 100; }
+        .rev-btn {
+            padding: 12px 30px; background: var(--cyan); color: black; border: none;
+            font-weight: bold; font-size: 1rem; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 0 15px var(--cyan);
+            font-family: 'Orbitron', sans-serif;
+        }
+        .rev-btn:active { transform: scale(0.95); opacity: 0.8; }
+        
+        /* Hiệu ứng rung */
+        .shake { animation: shake_me 0.15s infinite; }
+        @keyframes shake_me {
+            0% { transform: translate(1px, 1px); }
+            50% { transform: translate(-2px, -1px); }
+            100% { transform: translate(1px, 1px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="glitch-text">শুভ জন্মদিন!</h1>
+        <p class="tagline">FULL THROTTLE BD EDITION</p>
+    </div>
+
+    <div class="car-container">
+        <div class="car-card">
+            <div class="image-wrapper">
+                <img src="https://images.pexels.com/photos/1592384/pexels-photo-1592384.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Nissan GTR R35">
+            </div>
+            <div class="car-info">
+                <h2>GT-R R35</h2>
+                <p>গডজিলার মতো শক্তিশালী হও và সব বাধা পেরিয়ে যাও!</p>
+            </div>
+        </div>
+
+        <div class="car-card" style="border-bottom: 3px solid var(--pink);">
+            <div class="image-wrapper">
+                <img src="https://images.pexels.com/photos/16104515/pexels-photo-16104515.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Supra">
+            </div>
+            <div class="car-info">
+                <h2 style="color: var(--pink);">SUPRA</h2>
+                <p>KING BECOME - তোমার জীবন হোক কিংবদন্তি và গতিময়।</p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="height: 70px;"></div> <div class="rev-btn-container">
+        <button class="rev-btn" onclick="triggerMonsters()">REV THE ENGINES! 🏎️</button>
+    </div>
+
+    <audio id="engineRev" preload="auto">
+        <source src="https://www.soundjay.com/transportation/car-accelerating-01.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function triggerMonsters() {
+            var audio = document.getElementById('engineRev');
+            
+            // Xử lý mất tiếng trên iOS/Android (Cực kỳ quan trọng)
+            // Ta tạo một ngữ cảnh âm thanh mới khi người dùng nhấn nút
+            audio.play().then(() => {
+                // Âm thanh phát thành công
+                // Bật hiệu ứng rung
+                document.body.classList.add('shake');
+                
+                // Tắt hiệu ứng rung và thông báo sau 2s
+                setTimeout(function() {
+                    document.body.classList.remove('shake');
+                    alert("শুভ জন্মদিন! (Shubho Jonmodin)\n\nChúc bạn tuổi mới 'độ' thêm nhiều thành công!");
+                }, 2000);
+            }).catch(error => {
+                // Trình duyệt vẫn chặn
+                console.log("Audio chặn, cần nhấn lại hoặc tắt chế độ im lặng trên ĐT.");
+                alert("Hãy thử tắt chế độ IM LẶNG và nhấn nút 'REV THE ENGINES!' lần nữa!");
+            });
+        }
+    </script>
+</body>
+</html>
